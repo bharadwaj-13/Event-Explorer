@@ -10,20 +10,29 @@ export const useEvents = (searchText, filterType) => {
     const fetchEvents = async () => {
       try {
         setLoading(true);
-        const response = await fetch(`${import.meta.env.VITE_API_BASE_URL}/posts?_limit=20`);
-        if (!response.ok) throw new Error('Failed to reach the Global Event Registry');
+
+        const response = await fetch(
+          `${import.meta.env.VITE_API_BASE_URL}/posts?_limit=20`
+        );
+
+        if (!response.ok) {
+          throw new Error('Failed to reach the Global Event Registry');
+        }
 
         const data = await response.json();
 
         const transformedEvents = data.map((post, index) => {
           const eventDate = new Date();
-          const dayOffset = (index % 10) * (index % 2 === 0 ? 8 : -8);
+          const dayOffset =
+            (index % 10) * (index % 2 === 0 ? 8 : -8);
           eventDate.setDate(eventDate.getDate() + dayOffset);
 
-          const content = englishContentMapping[post.id] || {
-            title: `Community Outreach Program ${post.id}`,
-            desc: 'Dedicated to improving local standards of living through direct action and collaborative community support.',
-          };
+          const content =
+            englishContentMapping[post.id] || {
+              title: `Community Outreach Program ${post.id}`,
+              desc:
+                'Dedicated to improving local standards of living through direct action and collaborative community support.',
+            };
 
           return {
             id: post.id,
